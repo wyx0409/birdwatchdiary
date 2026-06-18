@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>观鸟日记</title>
+    <link rel="stylesheet" href="css/app.css">
+  </head>
+  <body>
+    <div id="start-overlay">
+      <div class="start-card">
+        <h1>观鸟日记</h1>
+        <p>贴鹦鹉 · 点效果器调色 · 用 NOno 弹琴</p>
+        <button type="button" id="start-btn">翻开日记</button>
+      </div>
+    </div>
+
+    <div class="diary-app">
+      <header class="top-bar">
+        <h1 class="logo">观鸟日记</h1>
+        <div class="page-nav">
+          <button type="button" id="btn-scene" class="btn-ghost" title="切换场景">营地</button>
+          <button type="button" id="btn-theme" class="btn-ghost" title="切换光线">清晨</button>
+          <button type="button" id="btn-diary" class="btn-ghost" title="今日观鸟记录">记录</button>
+        </div>
+      </header>
+
+      <main class="diary-frame">
+        <div class="palette-shell">
+          <aside id="sticker-palette" class="palette" aria-label="鹦鹉与效果器"></aside>
+        </div>
+
+        <section class="journal-wrap">
+          <div id="journal-canvas" class="journal-canvas" data-theme="dawn">
+            <div class="scene-bg-layer" id="scene-bg-a" aria-hidden="true"></div>
+            <div class="scene-bg-layer" id="scene-bg-b" aria-hidden="true"></div>
+            <div class="journal-meta">
+              <input type="date" id="page-date" class="meta-date">
+              <input type="text" id="page-note" class="meta-note" placeholder="今日营地观察…" maxlength="240">
+            </div>
+            <div id="sticker-layer" class="sticker-layer"></div>
+            <div id="note-bubble" class="note-bubble" aria-hidden="true"></div>
+            <aside id="diary-stats" class="diary-stats" aria-label="今日观鸟记录">
+              <div class="diary-stats-head">
+                <span class="diary-stats-title">今日记录</span>
+                <div class="diary-stats-actions">
+                  <button type="button" id="btn-write-note" class="diary-stats-toggle" title="写入观察笔记">写入笔记</button>
+                  <button type="button" id="btn-stats-toggle" class="diary-stats-toggle" title="展开详情">详情</button>
+                </div>
+              </div>
+              <div class="diary-stats-summary">
+                <span>使用 <strong id="stat-session">0秒</strong></span>
+                <span>鸣叫 <strong id="stat-vocal">0秒</strong></span>
+                <span>弹奏 <strong id="stat-notes">0</strong> 次</span>
+              </div>
+              <ul id="stat-parrots" class="diary-stats-parrots"></ul>
+            </aside>
+          </div>
+
+          <section class="piano-dock">
+            <div class="piano-header">
+              <span class="piano-title">NOno 鹦鹉钢琴</span>
+              <span class="active-parrot">在养：<strong id="active-parrot-name">玄凤</strong></span>
+              <span class="kbd-hint">A–K 白键 · WETYU 黑键</span>
+            </div>
+
+            <div class="synth-controls">
+              <label>气压
+                <input type="range" id="ctrl-pressure" min="0.1" max="1" step="0.01" value="0.5">
+                <span id="ctrl-pressure-val">0.50</span>
+              </label>
+              <label>声道
+                <input type="range" id="ctrl-formant" min="500" max="3000" step="10" value="1100">
+                <span id="ctrl-formant-val">1100 Hz</span>
+              </label>
+              <label>张力
+                <input type="range" id="ctrl-tension" min="0" max="0.5" step="0.01" value="0.15">
+                <span id="ctrl-tension-val">0.15</span>
+              </label>
+            </div>
+
+            <div class="piano-wrap">
+              <div id="piano-blacks" class="piano-row blacks"></div>
+              <div id="piano-whites" class="piano-row whites"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>观鸟日记 · NOno ParrotVoice 网页版</span>
+      </footer>
+    </div>
+
+    <script src="js/nono-voice.js"></script>
+    <script src="js/nono-engine.js"></script>
+    <script src="js/piano.js"></script>
+    <script src="js/journal.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
